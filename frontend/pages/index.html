@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Certed Technologies - Leading IT Training Institute offering professional courses in Web Development, Data Science, Cloud Computing, and more.">
+    <meta name="keywords" content="IT training, online courses, web development, data science, certification courses">
+    <title>Certed Technologies - Professional IT Training & Certification Courses</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../public/css/style.css">
+    </script>
+</head>
+
+<body>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-90">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1 class="display-3 fw-bold text-white mb-4">
+                        Transform Your Career with <span class="text-warning">Professional IT Training</span>
+                    </h1>
+                    <p class="lead text-white-50 mb-4">
+                        Master in-demand skills with industry-expert instructors. Get certified and advance your career
+                        with hands-on training.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <a href="http://127.0.0.1:5501/frontend/pages/courses.html" class="btn btn-warning btn-lg px-5 py-3">
+                            <i class="fas fa-graduation-cap me-2"></i>Explore Courses
+                        </a>
+                        <a href="../pages/contact.html" class="btn btn-outline-light btn-lg px-5 py-3">
+                            <i class="fas fa-phone me-2"></i>Request Callback
+                        </a>
+                    </div>
+                    <div class="d-flex flex-wrap gap-4 text-white">
+                        <div>
+                            <i class="fas fa-users fa-2x text-warning mb-2"></i>
+                            <p class="mb-0 fw-bold">50,000+</p>
+                            <small class="text-white-50">Students Trained</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-book-open fa-2x text-warning mb-2"></i>
+                            <p class="mb-0 fw-bold">500+</p>
+                            <small class="text-white-50">Courses</small>
+                        </div>
+                        <div>
+                            <i class="fas fa-building fa-2x text-warning mb-2"></i>
+                            <p class="mb-0 fw-bold">1000+</p>
+                            <small class="text-white-50">Corporate Clients</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="../public/image/hero2.png" alt="IT Training" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Bar Section -->
+   <section class="search-bar-section py-4 bg-light shadow position-relative">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10 position-relative">
+                <form id="searchForm" class="d-flex gap-3">
+                    <div class="input-group flex-grow-1 position-relative">
+                        <span class="input-group-text bg-white">
+                            <i class="fas fa-search text-primary"></i>
+                        </span>
+                        <input type="text" id="courseSearchInput"
+                            class="form-control form-control-lg"
+                            placeholder="Search for courses...">
+
+                        <!-- 🔥 Suggestion Box -->
+                        <div id="suggestionsBox" class="suggestions-box"></div>
+                    </div>
+
+                    <button type="submit"
+                        class="btn btn-primary btn-lg px-4">Search</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+ <style>
+.suggestions-box {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    z-index: 999;
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+}
+
+.suggestion-item {
+    padding: 12px 18px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.suggestion-item:hover {
+    background: #f1f7ff;
+}
+</style>
+<script>
+const courses = {
+    
+    "Java": "http://127.0.0.1:5501/frontend/pages/java.html",
+    "Data Science": "http://127.0.0.1:5501/frontend/pages/data-science.html",
+    "Web Development": "http://127.0.0.1:5501/frontend/pages/full%20stack%20web%20development.html",
+    "data-analytics": "http://127.0.0.1:5501/frontend/pages/data-analytics.html",
+    "app development": "http://127.0.0.1:5501/frontend/pages/fullstackmobileappdevelopment.html",
+    "Cyber Security": "http://127.0.0.1:5501/frontend/pages/CyberSecurity&FullStackSecureDevelopment.html",
+    "Cloud Computing": "http://127.0.0.1:5501/frontend/pages/Full-Stack-Cloud&DevOps-Engineering.html",
+    "Digital Marketing": "http://127.0.0.1:5501/frontend/pages/mast-cer-digit-mark.html",
+    "project management": "http://127.0.0.1:5501/frontend/pages/mast-cer-project-man.html",
+    "Architecture Design": "http://127.0.0.1:5501/frontend/pages/mast-cert-arti-design.html",
+    "product design": "http://127.0.0.1:5501/frontend/pages/mast-cert-in-prod-design.html",
+    "structure design": "http://127.0.0.1:5501/frontend/pages/mast-cert-in-struct-design.html",
+    "interior design": "http://127.0.0.1:5501/frontend/pages/mast-cert-interior-design.html",
+    "building inform": "http://127.0.0.1:5501/frontend/pages/mast-certi-in-build-inform-model.html",
+    "Analysis & Simulation Training": "http://127.0.0.1:5501/frontend/pages/master-certificate-in-Analysis.html"
+};
+
+const input = document.getElementById("courseSearchInput");
+const suggestionsBox = document.getElementById("suggestionsBox");
+
+// 🔥 Typing Event
+input.addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+    suggestionsBox.innerHTML = "";
+
+    if (!value) {
+        suggestionsBox.style.display = "none";
+        return;
+    }
+
+    let found = false;
+
+    for (let course in courses) {
+        if (course.toLowerCase().includes(value)) {
+            found = true;
+
+            const div = document.createElement("div");
+            div.classList.add("suggestion-item");
+            div.textContent = course;
+
+            div.addEventListener("click", function() {
+                window.location.href = courses[course];
+            });
+
+            suggestionsBox.appendChild(div);
+        }
+    }
+
+    suggestionsBox.style.display = found ? "block" : "none";
+});
+
+// 🔥 Enter Press Redirect
+document.getElementById("searchForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const value = input.value.toLowerCase().trim();
+
+    for (let course in courses) {
+        if (course.toLowerCase() === value) {
+            window.location.href = courses[course];
+            return;
+        }
+    }
+
+    alert("Course not found!");
+});
+
+// 🔥 Click outside close
+document.addEventListener("click", function(e) {
+    if (!e.target.closest(".input-group")) {
+        suggestionsBox.style.display = "none";
+    }
+});
+</script>
+   
+
+    <!-- Course Categories Section -->
+    <section class="categories-section py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold">Explore Our <span class="text-primary">Course Categories</span></h2>
+                <p class="lead text-muted">Choose from a wide range of professional IT training programs</p>
+            </div>
+
+            <!-- 🔗 STATIC LINKED CATEGORIES -->
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in">
+                    <a href="../pages/data-analytics.html" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm text-center p-4">
+                            <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                            <h5 class="fw-bold">Data Analytics</h5>
+                            <p class="text-muted">Excel, SQL, Power BI, Python</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <a href="../pages/data-science.html" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm text-center p-4">
+                            <i class="fas fa-brain fa-3x text-success mb-3"></i>
+                            <h5 class="fw-bold">Data Science</h5>
+                            <p class="text-muted">ML, AI, Deep Learning</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <a href="../pages/java.html" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm text-center p-4">
+                            <i class="fab fa-java fa-3x text-danger mb-3"></i>
+                            <h5 class="fw-bold">Java Programming</h5>
+                            <p class="text-muted">Core Java, OOP, JDBC</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <a href="../pages/java-fullstack.html" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm text-center p-4">
+                            <i class="fas fa-layer-group fa-3x text-warning mb-3"></i>
+                            <h5 class="fw-bold">Java Full Stack</h5>
+                            <p class="text-muted">Spring Boot, React, DB</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Courses Section -->
+    <section class="featured-courses-section py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold">Featured <span class="text-primary">Courses</span></h2>
+                <p class="lead text-muted">Most popular courses chosen by our students</p>
+            </div>
+
+            <!-- 🔗 FEATURED COURSE LINKS -->
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <a href="../pages/data-analytics.html" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm p-3">
+                            <h6 class="fw-bold">Data Analytics Master Program</h6>
+                            <p class="text-muted small">Excel, SQL, Power BI</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="../pages/data-science.html" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm p-3">
+                            <h6 class="fw-bold">Data Science Professional</h6>
+                            <p class="text-muted small">ML, AI, Python</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="../pages/java.html" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm p-3">
+                            <h6 class="fw-bold">Java Developer Program</h6>
+                            <p class="text-muted small">Core + Advanced Java</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-3">
+                    <a href="../pages/java-fullstack.html" class="text-decoration-none">
+                        <div class="card h-100 shadow-sm p-3">
+                            <h6 class="fw-bold">Java Full Stack Developer</h6>
+                            <p class="text-muted small">Spring Boot + React</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-5" data-aos="fade-up">
+                <a href="../pages/courses.html" class="btn btn-primary btn-lg px-5">
+                    View All Courses <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section py-5">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="display-5 fw-bold">Why Choose <span class="text-primary">Certed Technologies?</span></h2>
+                <p class="lead text-muted">We are committed to providing quality education</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-chalkboard-teacher fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="fw-bold">Expert Instructors</h5>
+                        <p class="text-muted">Learn from industry professionals with years of experience</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-certificate fa-3x text-success"></i>
+                        </div>
+                        <h5 class="fw-bold">Industry Certification</h5>
+                        <p class="text-muted">Get recognized certifications to boost your career</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-laptop-code fa-3x text-info"></i>
+                        </div>
+                        <h5 class="fw-bold">Hands-On Training</h5>
+                        <p class="text-muted">Work on real-world projects and build your portfolio</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="feature-card text-center p-4 h-100">
+                        <div class="icon-box mb-3">
+                            <i class="fas fa-user-tie fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="fw-bold">Placement Support</h5>
+                        <p class="text-muted">Get career guidance and placement assistance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Testimonials Section -->
+       <section id="testimonials" class="testimonials py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">What Our Students Say</h2>
+    <div id="testimonialSlider" class="row g-4"></div>
+  </div>
+</section>
+<!-- Student Details Modal -->
+<div class="modal fade" id="studentModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Student Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <h4 id="studentName"></h4>
+        <p><strong>Role:</strong> <span id="studentRole"></span></p>
+        <p><strong>Skills:</strong> <span id="studentSkills"></span></p>
+        <p><strong>Experience:</strong> <span id="studentExperience"></span></p>
+        <p><strong>Status:</strong> <span id="studentStatus"></span></p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const students = [
+    {
+      name: "Rahul Sharma",
+      role: "Java Developer",
+      image: "../public/image/vivek_img.png",
+      review: "The Java Full Stack training gave me strong command over Core Java and Spring Boot.",
+      skills: "Core Java, Spring Boot, REST APIs, MySQL",
+      experience: "2 Years Experience",
+      status: "Placed at MNC Company"
+    },
+    {
+  name: "Priya Singh",
+  role: "Data Scientist",
+  image: "../public/image/2nd_img.png",
+  review: "The Data Science program helped me master Python, Machine Learning, and real-world data analysis projects.",
+  skills: "Python, Pandas, NumPy, Machine Learning, Power BI",
+  experience: "2 Years Experience in Data Analytics",
+  status: "Working as Data Scientist in IT Company"
+},
+{
+  name: "Ankit Verma",
+  role: "Cloud Computing Engineer",
+  image: "../public/image/3rd_img.png",
+  review: "Hands-on training on AWS, cloud deployment, and DevOps tools gave me strong industry-ready skills.",
+  skills: "AWS, EC2, S3, Docker, Kubernetes, CI/CD",
+  experience: "1.5 Years Experience in Cloud Infrastructure",
+  status: "Cloud Engineer at MNC"
+}
+  ];
+
+  const slider = document.getElementById("testimonialSlider");
+
+  students.forEach((student, index) => {
+    slider.innerHTML += `
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100 text-center p-3">
+          <img src="${student.image}" class="rounded-circle mx-auto mb-3" width="100" height="100">
+          <p>"${student.review}"</p>
+          <h5 class="mt-2">${student.name}</h5>
+          <span class="text-muted">${student.role}</span>
+          <br><br>
+          <button class="btn btn-primary btn-sm view-btn" data-index="${index}">
+            View Details
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  // Event Delegation (Better Practice)
+  slider.addEventListener("click", function (e) {
+    if (e.target.classList.contains("view-btn")) {
+      const index = e.target.getAttribute("data-index");
+      const student = students[index];
+
+      document.getElementById("studentName").innerText = student.name;
+      document.getElementById("studentRole").innerText = student.role;
+      document.getElementById("studentSkills").innerText = student.skills;
+      document.getElementById("studentExperience").innerText = student.experience;
+      document.getElementById("studentStatus").innerText = student.status;
+
+      const modal = new bootstrap.Modal(document.getElementById('studentModal'));
+      modal.show();
+    }
+  });
+
+});
+</script>
+    <!-- CTA Section -->
+    <section class="cta-section py-5 bg-primary text-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8" data-aos="fade-right">
+                    <h2 class="display-5 fw-bold mb-3">Ready to Start Your Learning Journey?</h2>
+                    <p class="lead mb-0">Join thousands of students who have transformed their careers with us</p>
+                </div>
+                <div class="col-lg-4 text-lg-end" data-aos="fade-left">
+                    <a href="../pages/register.html" class="btn btn-warning btn-lg px-5 py-3">
+                        <i class="fas fa-user-plus me-2"></i>Enroll Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center" data-aos="fade-up">
+                <h3 class="fw-bold mb-3">Subscribe to Our Newsletter</h3>
+                <p class="text-muted mb-4">Get the latest updates on courses, offers, and industry news</p>
+
+                <form id="newsletterForm" class="row g-3 justify-content-center">
+                    <div class="col-md-6">
+                        <input type="email" class="form-control form-control-lg" id="newsletterEmail"
+                            placeholder="Enter your email" required>
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="submit" class="btn btn-primary btn-lg">Subscribe</button>
+                    </div>
+                </form>
+
+                <!-- Success / Error Message -->
+                <div id="newsletterMessage" class="mt-3"></div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+document.getElementById("newsletterForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const emailInput = document.getElementById("newsletterEmail");
+    const messageDiv = document.getElementById("newsletterMessage");
+    const email = emailInput.value;
+
+    try {
+        const response = await fetch("http://localhost:5000/api/newsletter", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            messageDiv.innerHTML = `
+                <div class="alert alert-success">
+                    ✅ Successfully Subscribed!
+                </div>
+            `;
+            emailInput.value = ""; // Clear input
+        } else {
+            messageDiv.innerHTML = `
+                <div class="alert alert-danger">
+                    ❌ ${result.message}
+                </div>
+            `;
+        }
+
+    } catch (error) {
+        messageDiv.innerHTML = `
+            <div class="alert alert-danger">
+                ❌ Server error. Please try again later.
+            </div>
+        `;
+    }
+});
+</script>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Enquiry Modal -->
+<div class="modal fade" id="quickEnquiryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+            <button type="button"
+                class="btn-close position-absolute top-0 end-0 m-3 bg-white rounded-circle p-2 shadow-sm"
+                data-bs-dismiss="modal" aria-label="Close"
+                style="z-index: 10; width: 32px; height: 32px;"></button>
+
+            <div class="modal-body p-0">
+                <div class="row g-0">
+                    
+                    <!-- Left Side -->
+                    <div class="col-md-5 d-flex align-items-center justify-content-center text-white p-4"
+                        style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="text-center">
+                            <div class="mb-4">
+                                <img src="https://ui-avatars.com/api/?name=Certed+Tech&background=ffffff&color=667eea&size=120&bold=true"
+                                    alt="Avatar" class="rounded-circle border border-3 border-white shadow">
+                            </div>
+                            <h4 class="fw-bold mb-2">Master <span class="text-warning">IT Skills</span></h4>
+                            <p class="mb-0">for a Brighter <span class="text-warning fw-bold">Future!</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Right Side -->
+                    <div class="col-md-7 bg-white p-4">
+                        <h5 class="fw-bold mb-3 text-center text-primary">Quick Enquiry</h5>
+
+                        <form id="quickEnquiryPopupForm">
+
+                            <div class="mb-3">
+                                <input type="text" class="form-control form-control-lg" name="name"
+                                    placeholder="Full Name" required style="border-radius: 10px;">
+                            </div>
+
+                            <div class="mb-3">
+                                <input type="email" class="form-control form-control-lg" name="email"
+                                    placeholder="Email Address" required style="border-radius: 10px;">
+                            </div>
+
+                            <div class="mb-3">
+                                <input type="tel" class="form-control form-control-lg" name="phone"
+                                    pattern="[0-9]{10}" placeholder="Phone Number" required
+                                    style="border-radius: 10px;">
+                            </div>
+
+                            <div class="mb-3">
+                                <select class="form-select form-select-lg" name="courseName"
+                                    style="border-radius: 10px;">
+                                    <option value="">Select a Course</option>
+                                    <option>Data Analytics</option>
+                                    <option>Data Science</option>
+                                    <option>Java Programming</option>
+                                    <option>Java Full Stack</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <select class="form-select form-select-lg" name="city" style="border-radius: 10px;">
+                                    <option value="">Select a Branch</option>
+                                    <option>Noida</option>
+                                    <option>Gwalior</option>
+                                    <option>Online</option>
+                                </select>
+                            </div>
+
+                            <button type="submit"
+                                class="btn btn-primary btn-lg w-100 fw-bold shadow"
+                                style="border-radius: 10px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                                Submit
+                            </button>
+
+                            <!-- Success Message -->
+                            <div id="quickEnquiryMessage" class="mt-3 text-center"></div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- JavaScript -->
+<script>
+document.getElementById("quickEnquiryPopupForm").addEventListener("submit", function(e) {
+    e.preventDefault(); 
+
+    const messageDiv = document.getElementById("quickEnquiryMessage");
+
+    messageDiv.innerHTML = `
+        <div class="alert alert-success" style="border-radius:10px;">
+            🎉 Your response submitted successfully!
+        </div>
+    `;
+
+    this.reset();
+
+    // 3 second baad modal close
+    setTimeout(() => {
+        var modalElement = document.getElementById('quickEnquiryModal');
+        var modalInstance = bootstrap.Modal.getInstance(modalElement);
+        if(modalInstance){
+            modalInstance.hide();
+        }
+        messageDiv.innerHTML = "";
+    }, 3000);
+});
+</script>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <a href="#" class="floating-btn floating-enquiry" data-bs-toggle="modal" data-bs-target="#quickEnquiryModal"
+            title="Quick Enquiry">
+            <i class="fas fa-comment-dots"></i>
+        </a>
+        <a href="https://wa.me/918920158923" target="_blank" class="floating-btn floating-whatsapp" title="WhatsApp Us">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="#" class="floating-btn floating-top d-none" id="backToTop" title="Back to Top">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="../public/js/main.js"></script>
+    <script src="../public/js/components-loader.js"></script>
+
+    <script>
+        AOS.init({ duration: 800, once: true });
+    </script>
+</body>
+
+</html>
